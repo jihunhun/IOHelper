@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>IOHelper</RootNamespace>
+    <AssemblyName>IOHelper</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>jihunhun</Authors>
+    <Description>범용 IO Helper 라이브러리 - 로그 파일 및 레지스트리 관리</Description>
+    <Title>IOHelper</Title>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
+  </ItemGroup>
+</Project>
