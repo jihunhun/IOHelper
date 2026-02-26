@@ -5,13 +5,22 @@ namespace IOHelper.Helpers
 {
     public class LogFileHelper : IIOHelper
     {
-        private readonly string _logFilePath;
+        private readonly Func<string> _logFilePathFactory;
         private readonly object _lock = new object();
 
         public LogFileHelper(string logFilePath)
         {
-            _logFilePath = logFilePath ?? throw new ArgumentNullException(nameof(logFilePath));
-            EnsureDirectoryExists();
+            if (logFilePath == null)
+                throw new ArgumentNullException(nameof(logFilePath));
+
+            _logFilePathFactory = () => logFilePath;
+            EnsureDirectoryExists(logFilePath);
+        }
+
+        public LogFileHelper(Func<string> logFilePathFactory)
+        {
+            _logFilePathFactory = logFilePathFactory
+                ?? throw new ArgumentNullException(nameof(logFilePathFactory));
         }
 
         public string ReadValue(string section, string key, string defaultValue)
@@ -23,13 +32,15 @@ namespace IOHelper.Helpers
         {
             lock (_lock)
             {
-                File.AppendAllText(_logFilePath, value + Environment.NewLine);
+                var logFilePath = _logFilePathFactory();
+                EnsureDirectoryExists(logFilePath);
+                File.AppendAllText(logFilePath, value + Environment.NewLine);
             }
         }
 
-        private void EnsureDirectoryExists()
+        private void EnsureDirectoryExists(string logFilePath)
         {
-            var directory = Path.GetDirectoryName(_logFilePath);
+            var directory = Path.GetDirectoryName(logFilePath);
             if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
             {
                 Directory.CreateDirectory(directory);
