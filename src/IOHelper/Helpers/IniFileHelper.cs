@@ -15,7 +15,7 @@ namespace IOHelper.Helpers
         public IniFileHelper(string iniFilePath, Encoding encoding = null)
         {
             _iniFilePath = iniFilePath ?? throw new ArgumentNullException(nameof(iniFilePath));
-            _encoding = encoding ?? Encoding.UTF8;
+            _encoding = encoding ?? new UTF8Encoding(false);
             EnsureDirectoryExists(iniFilePath);
         }
 

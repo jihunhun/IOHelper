@@ -17,7 +17,7 @@ namespace IOHelper.Helpers
         {
             _textFilePath = textFilePath ?? throw new ArgumentNullException(nameof(textFilePath));
             _separator = separator ?? "=";
-            _encoding = encoding ?? Encoding.UTF8;
+            _encoding = encoding ?? new UTF8Encoding(false);
             EnsureDirectoryExists(textFilePath);
         }
 
